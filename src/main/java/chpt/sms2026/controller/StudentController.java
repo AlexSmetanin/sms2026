@@ -61,4 +61,11 @@ public class StudentController {
         studentService.updateStudent(existingStudent);
         return "redirect:/students";
     }
+
+    // метод обробника для обробки видалення студента
+    @GetMapping("/students/{id}")
+    public String deleteStudent(@PathVariable Long id){
+        studentService.deleteStudentById(id);
+        return "redirect:/students";
+    }
 }
